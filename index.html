@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabellingo! - Estrattore Mirato</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            text-align: center; 
+            background: #1a1a2e; 
+            color: #efeaec; 
+            padding: 20px;
+        }
+        #container { 
+            background: #16213e; 
+            max-width: 600px; 
+            margin: 20px auto; 
+            padding: 40px; 
+            border-radius: 30px; 
+            border: 4px solid #e94560;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        h1 { color: #e94560; margin-bottom: 5px; letter-spacing: 2px; }
+        p.subtitle { color: #888; margin-bottom: 30px; }
+        #display { 
+            font-size: 110px; 
+            font-weight: 900; 
+            margin: 30px 0; 
+            color: #fff;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button { 
+            padding: 20px 40px; 
+            font-size: 22px; 
+            font-weight: bold;
+            cursor: pointer; 
+            background: #e94560; 
+            color: white; 
+            border: none; 
+            border-radius: 15px; 
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #9a2d3f;
+        }
+        button:active { transform: translateY(4px); box-shadow: 0 1px 0 #9a2d3f; }
+        
+        #history-section { margin-top: 40px; }
+        .past-calc { 
+            display: inline-block; 
+            margin: 5px; 
+            padding: 8px 12px; 
+            background: #0f3460; 
+            border-radius: 8px; 
+            cursor: help;
+        }
+        .past-calc:hover::after { content: " = " attr(data-res); color: #00d2ff; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>🎯 TABELLINGO!</h1>
+        <p class="subtitle">Solo tabelline presenti nelle tue cartelle</p>
+        <div id="display">---</div>
+        <button onclick="prossima()">ESTRAI OPERAZIONE</button>
+    </div>
+
+    <div id="history-section">
+        <p>Cronologia (Passa sopra per il risultato):</p>
+        <div id="lista"></div>
+    </div>
+
+    <script>
+        // Database delle operazioni che portano ai numeri delle tue 25 cartelle
+        const operazioniValide = [
+            "2x2", "2x3", "2x4", "2x5", "2x6", "2x7", "2x8", "2x9", "2x10", "2x11", "2x12",
+            "3x3", "3x4", "3x5", "3x6", "3x7", "3x8", "3x9", "3x10", "3x11", "3x12",
+            "4x4", "4x5", "4x6", "4x7", "4x8", "4x9", "4x10", "4x11", "4x12",
+            "5x5", "5x6", "5x7", "5x8", "5x9", "5x10", "5x11", "5x12",
+            "6x6", "6x7", "6x8", "6x9", "6x10", "6x11", "6x12",
+            "7x7", "7x8", "7x9", "7x10", "7x11", "7x12",
+            "8x8", "8x9", "8x10", "8x11", "8x12",
+            "9x9", "9x10", "9x11", "9x12",
+            "10x10", "10x11", "10x12",
+            "11x11", "11x12", "12x12"
+        ];
+
+        let usate = [];
+
+        function prossima() {
+            if (operazioniValide.length === 0) {
+                document.getElementById('display').innerText = "FINITE!";
+                return;
+            }
+
+            // Estrazione casuale dal database
+            const indice = Math.floor(Math.random() * operazioniValide.length);
+            const scelta = operazioniValide.splice(indice, 1)[0];
+            
+            // Calcolo del risultato per la cronologia
+            const parti = scelta.split('x');
+            const ris = parseInt(parti[0]) * parseInt(parti[1]);
+            
+            // Visualizzazione
+            document.getElementById('display').innerText = scelta.replace('x', ' × ');
+            
+            // Aggiunta in cronologia
+            const lista = document.getElementById('lista');
+            const span = document.createElement('div');
+            span.className = 'past-calc';
+            span.setAttribute('data-res', ris);
+            span.innerText = scelta;
+            lista.insertBefore(span, lista.firstChild);
+        }
+    </script>
+</body>
+</html>
